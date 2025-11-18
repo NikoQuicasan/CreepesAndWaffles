@@ -1,3 +1,4 @@
+package src;
 import java.util.*;
 
 public class Grafo {
@@ -17,17 +18,17 @@ public class Grafo {
      * Inicializa todos los nodos (ubicaciones)
      */
     private void inicializarNodos() {
-        nodos.add(new Nodo(0, "Universidad Manuela Beltrán", "Av. Circunvalar No. 60-00, Bogotá"));
-        nodos.add(new Nodo(1, "Crepes & Waffles Andino", "Carrera 11 #82-71, Centro Comercial Andino, Bogotá"));
-        nodos.add(new Nodo(2, "Crepes & Waffles Unicentro", "Av. 15 #123-30, Centro Comercial Unicentro, Bogotá"));
-        nodos.add(new Nodo(3, "Crepes & Waffles Parque 93", "Calle 93A #13-25, Bogotá"));
-        nodos.add(new Nodo(4, "Crepes & Waffles Usaquén", "Carrera 6 #119-69, Bogotá"));
-        nodos.add(new Nodo(5, "Crepes & Waffles Palatino", "Carrera 23 #120-55, Bogotá"));
-        nodos.add(new Nodo(6, "Crepes & Waffles Fontanar", "Ak. 116 #23-06, Centro Comercial Fontanar, Bogotá"));
-        nodos.add(new Nodo(7, "Crepes & Waffles Santa Ana", "Transversal 27 #127-55, Bogotá"));
-        nodos.add(new Nodo(8, "Crepes & Waffles Hacienda Santa Bárbara", "Carrera 7 #115-60, Bogotá"));
-        nodos.add(new Nodo(9, "Crepes & Waffles Avenida Chile", "Carrera 9 #72-90, Bogotá"));
-        nodos.add(new Nodo(10, "Crepes & Waffles Retiro", "Carrera 19 #82-33, Bogotá"));
+        nodos.add(new Nodo(0, "Universidad Manuela Beltrán", "Av. Circunvalar No. 60-00, Bogotá", 4.643239, -74.0461229));
+        nodos.add(new Nodo(1, "Crepes & Waffles Andino", "Carrera 11 #82-71, Centro Comercial Andino, Bogotá", 4.6698, -74.0545));
+        nodos.add(new Nodo(2, "Crepes & Waffles Unicentro", "Av. 15 #123-30, Centro Comercial Unicentro, Bogotá", 4.7040, -74.0408));
+        nodos.add(new Nodo(3, "Crepes & Waffles Parque 93", "Calle 93A #13-25, Bogotá", 4.677364, -74.0506501));
+        nodos.add(new Nodo(4, "Crepes & Waffles Usaquén", "Carrera 6 #119-69, Bogotá", 4.7033, -74.0428));
+        nodos.add(new Nodo(5, "Crepes & Waffles Palatino", "Carrera 23 #120-55, Bogotá", 4.7046, -74.0364));
+        nodos.add(new Nodo(6, "Crepes & Waffles Fontanar", "Ak. 116 #23-06, Centro Comercial Fontanar, Bogotá", 4.9749, -73.8149));
+        nodos.add(new Nodo(7, "Crepes & Waffles Santa Ana", "Transversal 27 #127-55, Bogotá", 4.7400, -74.0300));
+        nodos.add(new Nodo(8, "Crepes & Waffles Hacienda Santa Bárbara", "Carrera 7 #115-60, Bogotá", 4.6991, -74.0447));
+        nodos.add(new Nodo(9, "Crepes & Waffles Avenida Chile", "Carrera 9 #72-90, Bogotá", 4.6783, -74.0482));
+        nodos.add(new Nodo(10, "Crepes & Waffles Retiro", "Carrera 19 #82-33, Bogotá", 4.6685, -74.0636));
     }
     
     /**
@@ -36,11 +37,7 @@ public class Grafo {
     private void inicializarMatriz() {
         for (int i = 0; i < numNodos; i++) {
             for (int j = 0; j < numNodos; j++) {
-                if (i == j) {
-                    matrizAdyacencia[i][j] = 0;
-                } else {
-                    matrizAdyacencia[i][j] = Double.POSITIVE_INFINITY;
-                }
+                matrizAdyacencia[i][j] = (i == j) ? 0 : Double.POSITIVE_INFINITY;
             }
         }
     }
@@ -53,46 +50,22 @@ public class Grafo {
         System.out.println("Construyendo grafo con Google Maps API...");
         System.out.println("===========================================\n");
         
-        // Definir las conexiones (aristas) del grafo
-        // Formato: [nodo_origen, nodo_destino]
         int[][] conexiones = {
-            // Desde Universidad Manuela Beltrán (0)
             {0, 1}, {0, 2}, {0, 9},
-            
-            // Desde Crepes & Waffles Andino (1)
             {1, 0}, {1, 3}, {1, 9}, {1, 10},
-            
-            // Desde Crepes & Waffles Unicentro (2)
             {2, 0}, {2, 4}, {2, 5}, {2, 8},
-            
-            // Desde Crepes & Waffles Parque 93 (3)
             {3, 1}, {3, 9}, {3, 10}, {3, 4},
-            
-            // Desde Crepes & Waffles Usaquén (4)
             {4, 2}, {4, 3}, {4, 5}, {4, 8},
-            
-            // Desde Crepes & Waffles Palatino (5)
             {5, 2}, {5, 4}, {5, 7}, {5, 6},
-            
-            // Desde Crepes & Waffles Fontanar (6)
             {6, 5}, {6, 7},
-            
-            // Desde Crepes & Waffles Santa Ana (7)
             {7, 5}, {7, 6}, {7, 8},
-            
-            // Desde Crepes & Waffles Hacienda Santa Bárbara (8)
             {8, 2}, {8, 4}, {8, 7}, {8, 10},
-            
-            // Desde Crepes & Waffles Avenida Chile (9)
             {9, 0}, {9, 1}, {9, 3}, {9, 10},
-            
-            // Desde Crepes & Waffles Retiro (10)
             {10, 1}, {10, 3}, {10, 8}, {10, 9}
         };
         
         System.out.println("Total de aristas a calcular: " + conexiones.length + "\n");
         
-        // Calcular distancias para cada conexión
         int progreso = 0;
         for (int[] conexion : conexiones) {
             int origen = conexion[0];
@@ -104,10 +77,10 @@ public class Grafo {
             System.out.print("Calculando distancia [" + (++progreso) + "/" + conexiones.length + "]: ");
             System.out.println(nodoOrigen.getNombre() + " -> " + nodoDestino.getNombre());
             
-            double distancia = GoogleMapsAPI.calcularDistancia(
-                nodoOrigen.getDireccion(), 
-                nodoDestino.getDireccion()
-            );
+            double distancia = GoogleMapsAPI.calcularDistanciaCoord(
+                nodoOrigen.getLat(), nodoOrigen.getLng(),
+                nodoDestino.getLat(), nodoDestino.getLng()
+            );            
             
             if (distancia > 0) {
                 matrizAdyacencia[origen][destino] = distancia;
@@ -130,13 +103,11 @@ public class Grafo {
         int[] predecesores = new int[numNodos];
         boolean[] visitados = new boolean[numNodos];
         
-        // Inicializar
         Arrays.fill(distancias, Double.POSITIVE_INFINITY);
         Arrays.fill(predecesores, -1);
         distancias[nodoInicio] = 0;
         
         for (int i = 0; i < numNodos; i++) {
-            // Encontrar el nodo no visitado con menor distancia
             int nodoActual = -1;
             double menorDistancia = Double.POSITIVE_INFINITY;
             
@@ -148,14 +119,11 @@ public class Grafo {
             }
             
             if (nodoActual == -1) break;
-            
             visitados[nodoActual] = true;
             
-            // Actualizar distancias de los vecinos
             for (int vecino = 0; vecino < numNodos; vecino++) {
                 if (!visitados[vecino] && matrizAdyacencia[nodoActual][vecino] != Double.POSITIVE_INFINITY) {
                     double nuevaDistancia = distancias[nodoActual] + matrizAdyacencia[nodoActual][vecino];
-                    
                     if (nuevaDistancia < distancias[vecino]) {
                         distancias[vecino] = nuevaDistancia;
                         predecesores[vecino] = nodoActual;
@@ -164,7 +132,6 @@ public class Grafo {
             }
         }
         
-        // Mostrar resultados
         mostrarResultadosDijkstra(nodoInicio, distancias, predecesores);
     }
     
@@ -182,17 +149,14 @@ public class Grafo {
             if (i == nodoInicio) continue;
             
             System.out.println("Destino: " + nodos.get(i).getNombre());
-            
             if (distancias[i] == Double.POSITIVE_INFINITY) {
                 System.out.println("  ✗ No hay ruta disponible\n");
             } else {
                 System.out.println("  Distancia total: " + String.format("%.2f", distancias[i]) + " km");
                 System.out.print("  Ruta: ");
                 
-                // Reconstruir el camino
                 List<Integer> camino = new ArrayList<>();
                 int nodoActual = i;
-                
                 while (nodoActual != -1) {
                     camino.add(0, nodoActual);
                     nodoActual = predecesores[nodoActual];
@@ -200,9 +164,7 @@ public class Grafo {
                 
                 for (int j = 0; j < camino.size(); j++) {
                     System.out.print(nodos.get(camino.get(j)).getNombre());
-                    if (j < camino.size() - 1) {
-                        System.out.print(" → ");
-                    }
+                    if (j < camino.size() - 1) System.out.print(" → ");
                 }
                 System.out.println("\n");
             }
@@ -217,14 +179,12 @@ public class Grafo {
         System.out.println("MATRIZ DE ADYACENCIAS (Distancias en km)");
         System.out.println("===========================================\n");
         
-        // Encabezado
         System.out.print("     ");
         for (int i = 0; i < numNodos; i++) {
             System.out.printf("%6d ", i);
         }
         System.out.println();
         
-        // Matriz
         for (int i = 0; i < numNodos; i++) {
             System.out.printf("%2d | ", i);
             for (int j = 0; j < numNodos; j++) {
@@ -237,7 +197,6 @@ public class Grafo {
             System.out.println();
         }
         
-        // Leyenda
         System.out.println("\n=== LEYENDA DE NODOS ===");
         for (Nodo nodo : nodos) {
             System.out.println(nodo.toString());
@@ -245,17 +204,18 @@ public class Grafo {
         System.out.println();
     }
     
-    /**
-     * Obtiene la lista de nodos
-     */
+    /** Obtiene la lista de nodos */
     public List<Nodo> getNodos() {
         return nodos;
     }
-    
-    /**
-     * Obtiene el número de nodos
-     */
+
+    /** Obtiene el número de nodos */
     public int getNumNodos() {
         return numNodos;
+    }
+
+    /** ✅ Nuevo método agregado: retorna la matriz de adyacencia */
+    public double[][] getMatrizAdyacencia() {
+        return matrizAdyacencia;
     }
 }

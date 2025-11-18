@@ -1,3 +1,4 @@
+package src;
 import java.util.Scanner;
 
 public class Main {
@@ -11,9 +12,9 @@ public class Main {
         System.out.println("╚════════════════════════════════════════════════╝\n");
         
         // Verificar API Key
-        if (Config.GOOGLE_MAPS_API_KEY.equals("TU_API_KEY_AQUI")) {
+        if (Config.GOOGLE_MAPS_API_KEY.equals("AIzaSyCC2eptoIWPZ1jlnNvRjf_Y_d8MNw4tIIw")) {
             System.err.println("⚠️  ERROR: Debes configurar tu API Key de Google Maps");
-            System.err.println("   Edita Config.java y reemplaza 'TU_API_KEY_AQUI' con tu API Key");
+            System.err.println("   Edita Config.java y reemplaza 'AIzaSyCC2eptoIWPZ1jlnNvRjf_Y_d8MNw4tIIw' con tu API Key");
             System.err.println("   Obtén tu API Key en: https://console.cloud.google.com/\n");
             return;
         }
